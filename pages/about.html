@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — ROVAHA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root { --plum: #3D1F2E; --plum-mid: #5D2A40; --rose: #C8607A; --rose-light: #E8A0AE; --rose-pale: #F5DDE2; --gold: #D4A853; --cream: #FAF5EF; --warm-white: #FFFBF7; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; font-weight: 300; color: var(--plum); background: var(--warm-white); line-height: 1.6; }
+h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 900; line-height: 1.15; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; font-family: 'DM Sans', sans-serif; font-weight: 500; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.eyebrow { font-size: 11px; letter-spacing: 3.5px; text-transform: uppercase; font-weight: 500; }
+.btn-rose { background: var(--rose); color: #fff; padding: 16px 36px; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500; border-radius: 0; transition: background 0.25s, transform 0.25s; display: inline-block; }
+.btn-rose:hover { background: var(--plum-mid); transform: translateY(-2px); }
+
+.announcement { background: var(--plum); color: var(--gold); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; padding: 10px 0; text-align: center; overflow: hidden; }
+.announcement-inner { display: inline-block; white-space: nowrap; animation: marquee 30s linear infinite; }
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.nav { position: sticky; top: 0; z-index: 1000; background: var(--warm-white); height: 72px; display: flex; align-items: center; border-bottom: 1px solid rgba(61,31,46,0.07); transition: box-shadow 0.3s; }
+.nav.scrolled { box-shadow: 0 2px 20px rgba(61,31,46,0.08); }
+.nav .container { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.nav-logo { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; letter-spacing: 2px; }
+.nav-logo .aha { font-style: italic; color: var(--rose); }
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a { font-size: 14px; font-weight: 500; letter-spacing: 0.5px; transition: color 0.25s; }
+.nav-links a:hover { color: var(--rose); }
+.nav-right { display: flex; align-items: center; gap: 16px; }
+.nav-login { font-size: 14px; font-weight: 500; background: none; color: var(--plum); padding: 8px 16px; transition: color 0.25s; }
+.nav-login:hover { color: var(--rose); }
+.nav-cart { background: var(--rose); color: #fff; padding: 10px 24px; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; font-weight: 500; border-radius: 0; transition: background 0.25s; }
+.nav-cart:hover { background: var(--plum-mid); }
+.hamburger { display: none; flex-direction: column; gap: 5px; background: none; padding: 8px; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--plum); }
+.mobile-menu { display: none; position: fixed; top: 72px; left: 0; right: 0; background: var(--warm-white); padding: 24px; border-bottom: 1px solid rgba(61,31,46,0.07); z-index: 999; }
+.mobile-menu.active { display: block; }
+.mobile-menu a { display: block; padding: 12px 0; font-size: 16px; font-weight: 500; border-bottom: 1px solid rgba(61,31,46,0.07); }
+
+/* Hero */
+.about-hero { background: var(--plum); padding: 100px 0; text-align: center; position: relative; overflow: hidden; }
+.about-hero::before { content: ''; position: absolute; top: 50%; left: 50%; width: 800px; height: 800px; background: radial-gradient(circle, rgba(200,96,122,0.08) 0%, transparent 70%); transform: translate(-50%, -50%); }
+.about-hero blockquote { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(28px, 3.5vw, 48px); color: var(--cream); line-height: 1.4; max-width: 800px; margin: 0 auto; position: relative; }
+.about-hero blockquote .accent { color: var(--rose); }
+
+/* Brand Story */
+.brand-story { padding: 100px 0; background: var(--warm-white); }
+.brand-story .container { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.brand-story-text .eyebrow { color: var(--rose); margin-bottom: 16px; display: block; }
+.brand-story-text h2 { font-size: clamp(32px, 3vw, 44px); margin-bottom: 24px; }
+.brand-story-text h2 .accent { font-style: italic; color: var(--rose); }
+.brand-story-text p { font-size: 16px; color: rgba(61,31,46,0.75); line-height: 1.8; margin-bottom: 16px; }
+.brand-story-card { background: var(--plum); padding: 60px 48px; position: relative; overflow: hidden; }
+.brand-story-card::before { content: ''; position: absolute; top: 50%; left: 50%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(200,96,122,0.08) 0%, transparent 70%); transform: translate(-50%, -50%); }
+.brand-story-card .stat { text-align: center; position: relative; }
+.brand-story-card .stat-number { font-family: 'Playfair Display', serif; font-size: 64px; font-weight: 900; color: var(--rose); margin-bottom: 8px; }
+.brand-story-card .stat-label { font-size: 14px; color: rgba(250,245,239,0.6); letter-spacing: 1px; }
+.brand-story-card .divider { height: 1px; background: rgba(200,96,122,0.2); margin: 32px 0; }
+
+/* Values */
+.values-section { padding: 100px 0; background: var(--cream); }
+.values-section .section-header { text-align: center; margin-bottom: 60px; }
+.values-section .section-header .eyebrow { color: var(--rose); margin-bottom: 16px; display: block; }
+.values-section .section-header h2 { font-size: clamp(32px, 3vw, 48px); }
+.values-section .section-header h2 .accent { font-style: italic; color: var(--rose); }
+.values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.value-item { }
+.value-item .number { font-size: 13px; color: var(--rose); font-weight: 500; letter-spacing: 2px; margin-bottom: 12px; }
+.value-item h3 { font-family: 'Playfair Display', serif; font-size: 24px; margin-bottom: 16px; }
+.value-item p { font-size: 15px; color: rgba(61,31,46,0.75); line-height: 1.8; }
+
+/* CTA */
+.cta-section { padding: 80px 0; background: var(--warm-white); text-align: center; }
+.cta-section h2 { font-size: clamp(28px, 2.5vw, 40px); margin-bottom: 24px; }
+.cta-section h2 .accent { font-style: italic; color: var(--rose); }
+
+/* Footer */
+.footer { background: var(--plum); padding: 80px 0 0; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 60px; }
+.footer-brand .nav-logo { margin-bottom: 16px; display: block; color: var(--cream); }
+.footer-brand .tagline { font-size: 15px; color: rgba(250,245,239,0.6); margin-bottom: 24px; }
+.social-links { display: flex; gap: 16px; }
+.social-links a { width: 36px; height: 36px; border: 1px solid rgba(200,96,122,0.3); display: flex; align-items: center; justify-content: center; color: var(--rose-light); font-size: 14px; transition: all 0.25s; }
+.social-links a:hover { border-color: var(--rose); color: var(--rose); }
+.footer-col h4 { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--rose); margin-bottom: 20px; }
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 10px; }
+.footer-col a { font-size: 14px; color: rgba(250,245,239,0.6); transition: color 0.25s; }
+.footer-col a:hover { color: var(--cream); }
+.footer-bottom { border-top: 1px solid rgba(200,96,122,0.15); padding: 24px 0; display: flex; justify-content: space-between; align-items: center; }
+.footer-bottom .copy { font-size: 13px; color: rgba(250,245,239,0.4); }
+.footer-bottom .legal { display: flex; gap: 24px; }
+.footer-bottom .legal a { font-size: 13px; color: rgba(250,245,239,0.4); transition: color 0.25s; }
+.footer-bottom .legal a:hover { color: var(--cream); }
+
+@media (max-width: 768px) {
+  .nav-links, .nav-right .nav-login { display: none; }
+  .hamburger { display: flex; }
+  .brand-story .container { grid-template-columns: 1fr; }
+  .values-grid { grid-template-columns: 1fr; gap: 36px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="announcement">
+  <div class="announcement-inner">
+    Free shipping on orders over $60 &nbsp;&middot;&nbsp; New: ROVAHA MELT strips now available &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Free shipping on orders over $60 &nbsp;&middot;&nbsp; New: ROVAHA MELT strips now available &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </div>
+</div>
+
+<nav class="nav" id="nav">
+  <div class="container">
+    <a href="../index.html" class="nav-logo">ROV<span class="aha">AHA</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html#products">Shop</a></li>
+      <li><a href="../index.html#how-it-works">How It Works</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="nav-login">Log in</button>
+      <button class="nav-cart">Cart (0)</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../index.html#products">Shop</a>
+  <a href="../index.html#how-it-works">How It Works</a>
+  <a href="about.html">About</a>
+  <a href="faq.html">FAQ</a>
+  <a href="#">Log in</a>
+</div>
+
+<!-- Hero -->
+<section class="about-hero">
+  <div class="container">
+    <blockquote>"We built ROVAHA because gut health shouldn't feel like a <span class="accent">medical project.</span>"</blockquote>
+  </div>
+</section>
+
+<!-- Brand Story -->
+<section class="brand-story">
+  <div class="container">
+    <div class="brand-story-text">
+      <span class="eyebrow">Our Story</span>
+      <h2>We started with a simple <span class="accent">question.</span></h2>
+      <p>Why does gut health have to be so complicated? We looked at the supplements available and saw the same pattern: single-ingredient products that address one problem, confusing labels, and routines that don't fit into real life.</p>
+      <p>ROVAHA was built to be different. We designed a complete gut health system — seven products across three formats — so you can start where your body needs it most and build from there. Capsules for your morning routine, powder for your kitchen counter, strips for your bag.</p>
+      <p>Every product is formulated with purpose. No unnecessary ingredients, no proprietary blends that hide what's inside, and no promises we can't support with science. We believe supplements should support your health, not replace professional care — and we're honest about that from day one.</p>
+    </div>
+    <div class="brand-story-card">
+      <div class="stat">
+        <div class="stat-number">7</div>
+        <div class="stat-label">Products in the collection</div>
+      </div>
+      <div class="divider"></div>
+      <div class="stat">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Formats for every moment</div>
+      </div>
+      <div class="divider"></div>
+      <div class="stat">
+        <div class="stat-number">0</div>
+        <div class="stat-label">Artificial additives</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="values-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">What We Believe</span>
+      <h2>Three principles that guide <span class="accent">everything.</span></h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-item">
+        <div class="number">01</div>
+        <h3>No unnecessary ingredients</h3>
+        <p>Every ingredient in every ROVAHA product earns its place. We don't add fillers, artificial colors, or trendy extras that don't serve your gut. If it's on the label, it's there for a reason — and we'll tell you exactly what that reason is.</p>
+      </div>
+      <div class="value-item">
+        <div class="number">02</div>
+        <h3>Three formats for real life</h3>
+        <p>Health routines fail when they don't fit your life. That's why we built ROVAHA across three formats: capsules for daily consistency, powder for your morning ritual, and oral strips for on-the-go support. Your gut health should adapt to your schedule, not the other way around.</p>
+      </div>
+      <div class="value-item">
+        <div class="number">03</div>
+        <h3>Honest about what we are</h3>
+        <p>Supplements support your health — they don't replace professional medical care, a balanced diet, or healthy habits. We'll never claim to cure anything. What we will do is give you well-formulated products, clear information, and a 30-day guarantee that lets you try with confidence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Meet the <span class="accent">collection.</span></h2>
+    <a href="../index.html#products" class="btn-rose">Shop All Products</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="nav-logo">ROV<span class="aha">AHA</span></span>
+        <p class="tagline">Less bloat. More everything else.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="TikTok">TT</a>
+          <a href="#" aria-label="Facebook">FB</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="../products/flow.html">FLOW</a></li>
+          <li><a href="../products/core.html">CORE</a></li>
+          <li><a href="../products/melt.html">MELT</a></li>
+          <li><a href="../products/spark.html">SPARK</a></li>
+          <li><a href="../products/reds.html">REDS</a></li>
+          <li><a href="../products/reset.html">RESET</a></li>
+          <li><a href="../products/greens.html">GREENS</a></li>
+          <li><a href="#">The Starter Kit</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="#">Shipping &amp; Returns</a></li>
+          <li><a href="#">Track Your Order</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About ROVAHA</a></li>
+          <li><a href="#">Our Ingredients</a></li>
+          <li><a href="#">Wholesale</a></li>
+          <li><a href="#">Affiliate Program</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="copy">&copy; 2026 ROVAHA &middot; rovaha.com</span>
+      <div class="legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => { document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 10); });
+document.getElementById('hamburger').addEventListener('click', () => { document.getElementById('mobileMenu').classList.toggle('active'); });
+</script>
+</body>
+</html>
